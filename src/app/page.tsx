@@ -5,12 +5,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { siteConfig } from "@/config/site";
 import { Cpu, Monitor, Layers, Home as HomeIcon, User, Phone, Mail, MapPin } from "lucide-react";
 import { MapSection } from "@/components/map-section";
+import { RepairForm } from "@/components/repair-form";
 
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="relative h-[600px] flex items-center justify-center text-white">
+      <section className="relative min-h-[650px] py-20 flex items-center justify-center text-white">
         <div className="absolute inset-0 z-0">
           <Image
             src="https://picsum.photos/seed/tvrepair/1920/1080"
@@ -21,20 +22,27 @@ export default function Home() {
             data-ai-hint="tv repair workshop"
           />
         </div>
-        <div className="relative z-10 container mx-auto px-4 text-center space-y-6">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white">
-            Expert TV Repair & Service
-          </h1>
-          <p className="text-xl md:text-2xl max-w-2xl mx-auto text-gray-200">
-            Specialized in LED, LCD, and Smart TV repairs. Circuit boards, panels, and home service.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" asChild className="text-lg px-8 bg-primary hover:bg-primary/90 text-primary-foreground">
-              <Link href="#services">View Our Services</Link>
-            </Button>
-            <Button size="lg" variant="outline" asChild className="text-lg px-8 bg-transparent border-white text-white hover:bg-white hover:text-black transition-colors">
-              <a href={`tel:${siteConfig.phoneNumbers[0]}`}>Get a Free Quote</a>
-            </Button>
+        <div className="relative z-10 container mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="text-left space-y-6">
+              <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white">
+                Expert TV Repair & Service
+              </h1>
+              <p className="text-xl md:text-2xl text-gray-200">
+                Specialized in LED, LCD, and Smart TV repairs. Circuit boards, panels, and home service.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button size="lg" asChild className="text-lg px-8 bg-primary hover:bg-primary/90 text-primary-foreground">
+                  <Link href="#services">View Our Services</Link>
+                </Button>
+                <Button size="lg" variant="outline" asChild className="text-lg px-8 bg-transparent border-white text-white hover:bg-white hover:text-black transition-colors">
+                  <a href={`tel:${siteConfig.phoneNumbers[0]}`}>Get a Free Quote</a>
+                </Button>
+              </div>
+            </div>
+            <div className="w-full">
+              <RepairForm />
+            </div>
           </div>
         </div>
       </section>
